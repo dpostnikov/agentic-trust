@@ -2,7 +2,7 @@
  * Agentic Trust Standards Map — content.
  * Edit this file to change what the page shows. See README.md for the schema.
  * STD entries: n name, d description, u URL, rfc (number, if published as an RFC),
- *   track ("wg" working-group draft, "indiv" individual draft),
+ *   track ("wg" working-group draft, "rfced" approved and in the RFC Editor queue, "indiv" individual draft),
  *   oidf (OpenID Foundation maturity: "Final", or "ID1", "ID2"... for Implementer's Draft N), concept (true for non-specs),
  *   gives (one line: what it delivers to the stack, shown on hover).
  * Loaded as a classic script so the page works when opened straight from disk.
@@ -80,7 +80,7 @@ const COMPLIANCE = {name:"Compliance & governance", std:["ssf","caep","risc","wi
 /* Profiles: named subsets of STD, selectable above the map (also via #aims / #poppy in the URL) */
 const PROFILES = {
   aims: {
-    name:"AIMS", full:"Agent Identity Management System", by:"IETF WIMSE working group",
+    name:"AIMS", full:"AI Identity Management System", by:"IETF WIMSE working group (draft-ietf-wimse-aims-01)",
     u:"https://datatracker.ietf.org/doc/draft-ietf-wimse-aims/",
     summary:"Treats an AI agent as a workload. Composes WIMSE/SPIFFE identity and credentials with OAuth for authorisation and delegation, and Shared Signals for monitoring and remediation. Layers: identifier, credentials, provisioning, authentication, authorisation, monitoring, policy, compliance.",
     open:["No specific attestation or posture evidence format","Policy language and compliance criteria left to deployments","Organisation and trust-anchor layers out of scope"],
@@ -89,11 +89,11 @@ const PROFILES = {
          "as-meta","prm","cimd","dcr","a2a","mcp","ssf","caep","risc","wise","oauth-bcp","fapi2"]
   },
   poppy: {
-    name:"Poppy", full:"Personal Agent Protocol", by:"Sierra and Meta (draft)",
-    u:"https://personalagentprotocol.org/",
-    summary:"How a user's personal agent discovers a business, signs in to it with the user's approval, and talks to its agent, website or APIs. Built on OAuth, JWT, HTTPS, OpenAPI and MCP: CIMD for agent identity, DPoP-bound session tokens, refresh tokens as account tokens.",
-    open:["Payments not yet addressed","Mediated sign-in defines its own exchange, no existing standard","Format of the signed session-start assertion not named","No workload identity or federation layer"],
-    std:["cimd","client-id","oauth2","access-token","refresh-token","dpop","pkce","device-grant","as-meta","poppy-json","mcp","openapi"]
+    name:"Poppy", full:"Personal Agent Protocol 1.0", by:"Sierra and Meta (1.0, 14 Nov 2026)",
+    u:"https://personalagentprotocol.org/docs/1.0/spec",
+    summary:"How a user's personal agent discovers a business, signs in to it with the user's approval, and talks to its agent, website or APIs. Built on OAuth: the agent's client_id is a metadata-document URL (CIMD-style), sign-in is direct (consent page) or by device grant, the domain links to its sign-in server through AS and Protected Resource Metadata, and the agent signs every request. DPoP and PAR are optional; PAR is there for companies on FAPI 2.0. MCP and OpenAPI are the API types; industry extensions such as commerce sit on top.",
+    open:["Payments on the roadmap, not in 1.0","DPoP is optional, so plain bearer tokens are allowed","Per-request signed headers are Poppy's own, not HTTP Message Signatures","No workload identity or federation layer"],
+    std:["cimd","client-id","oauth2","access-token","refresh-token","dpop","pkce","device-grant","par","fapi2","as-meta","prm","poppy-json","mcp","openapi"]
   },
   mission: {
     name:"Mission-Bound", full:"Mission-Bound Authorization", by:"Karl McGuinness (individual drafts)",
@@ -108,7 +108,7 @@ const PROFILES = {
     name:"AAuth", full:"Agent Auth Protocol", by:"Dick Hardt (individual draft)",
     u:"https://datatracker.ietf.org/doc/draft-hardt-oauth-aauth-protocol/",
     summary:"A new protocol rather than an OAuth extension. Each agent has its own key-bound identity (aauth:local@domain) issued by an Agent Provider, and signs every request with HTTP Message Signatures, so there is no client registration and no shared secret. Resources issue resource tokens describing the access they need; the user's chosen Person Server (consent, identity, missions) or the resource's Access Server answers with an auth token. Four access modes, from identity-only to federated across organisations. Existing OAuth deployments are wrapped rather than replaced.",
-    open:["Individual draft, single author, no working group; ten revisions since April 2026","Deliberately not an OAuth extension, so it doesn't reuse OAuth client registration or grants","Payments delegated to x402 and the HTTP Payment scheme draft","Companion drafts (bootstrap, events, resource vocabularies) are early"],
+    open:["Individual draft, single author, no working group; eleven revisions since April 2026, and the OAuth WG has asked whether it belongs there or in a new WG","Deliberately not an OAuth extension, so it doesn't reuse OAuth client registration or grants","Payments delegated to x402 and the HTTP Payment scheme draft","Companion drafts (bootstrap, events, resource vocabularies) are early"],
     std:["aauth","sig-key","aauth-bootstrap","aauth-events","aauth-r3","httpsig","jwk-thumbprint","cnf","jwt-sub","jwt-at","well-known","as-meta","token-exchange","oauth2","oidc","tls","x402","http-payment"]
   }
 };
@@ -137,7 +137,7 @@ const STD = {
   "access-token":{rfc:6749, n:"OAuth access token", gives:"The credential an agent presents to a resource for the authority it was granted", d:"The credential an agent presents to a resource on the user's behalf. Should be audience-restricted and sender-constrained.", u:"https://www.rfc-editor.org/rfc/rfc6749"},
   "passkeys":{n:"Passkeys", gives:"Phishing-resistant user sign-in without passwords", d:"FIDO2 / WebAuthn credentials for phishing-resistant user authentication.", u:"https://fidoalliance.org/passkeys/"},
   "x509":{rfc:5280, n:"X.509 certificates", gives:"Keys bound to names by a certificate authority", d:"Public-key certificates chained to a certificate authority. The base of TLS and many organisational credentials.", u:"https://www.rfc-editor.org/rfc/rfc5280"},
-  "pkjwt":{rfc:7523, n:"private_key_jwt", gives:"Client authentication by signature, with no shared secret", d:"Client authentication by a JWT signed with the client's private key (OIDC Core and the JWT client-auth profile).", u:"https://www.rfc-editor.org/rfc/rfc7523"},
+  "pkjwt":{rfc:7523, n:"private_key_jwt", gives:"Client authentication by signature, with no shared secret", d:"Client authentication by a JWT signed with the client's private key (OIDC Core and the JWT client-auth profile). RFC 10070 (Nov 2026) updates RFC 7523's JWT client authentication and assertion grants.", u:"https://www.rfc-editor.org/rfc/rfc7523"},
   "oauth2":{rfc:6749, n:"OAuth 2.x", gives:"The framework for a user to delegate limited access to a client", d:"The delegated authorization framework, consolidated with its security updates in the OAuth 2.1 draft.", u:"https://www.rfc-editor.org/rfc/rfc6749"},
   "oidc":{oidf:"Final", n:"OpenID Connect", gives:"Verified user identity (who signed in, when, how) on top of OAuth", d:"Identity layer on OAuth 2.0: authenticates the user and issues an ID token.", u:"https://openid.net/specs/openid-connect-core-1_0.html"},
   "mtls":{rfc:8705, n:"Mutual TLS", gives:"Both sides authenticated at the connection, and tokens bound to the client certificate", d:"Both sides present certificates. RFC 8705 defines this for OAuth client authentication and binds tokens to the client certificate.", u:"https://www.rfc-editor.org/rfc/rfc8705"},
@@ -163,17 +163,17 @@ const STD = {
   "introspection":{rfc:7662, n:"Token Introspection", gives:"A live check of whether a token is still active and what it allows", d:"A resource asks the authorization server whether a token is active and what it allows.", u:"https://www.rfc-editor.org/rfc/rfc7662"},
   "jwt-at":{rfc:9068, n:"JWT Access Tokens", gives:"Access tokens a resource can validate locally, in a standard format", d:"A standard JWT format for access tokens so resources can validate them locally.", u:"https://www.rfc-editor.org/rfc/rfc9068"},
   "dpop":{rfc:9449, n:"DPoP", gives:"Tokens bound to a key the client proves it holds on every request", d:"Binds tokens to a key the client holds, proven per request, so stolen tokens can't be replayed.", u:"https://www.rfc-editor.org/rfc/rfc9449"},
-  "identity-chaining":{track:"wg", n:"Identity & Authorization Chaining", gives:"Identity and authority carried across trust domains in a verifiable chain", d:"Carries identity and authority across trust domains by combining token exchange with a JWT authorization grant.", u:"https://datatracker.ietf.org/doc/draft-ietf-oauth-identity-chaining/"},
+  "identity-chaining":{track:"rfced", n:"Identity & Authorization Chaining", gives:"Identity and authority carried across trust domains in a verifiable chain", d:"Carries identity and authority across trust domains by combining token exchange with a JWT authorization grant.", u:"https://datatracker.ietf.org/doc/draft-ietf-oauth-identity-chaining/"},
   "oauth-bcp":{rfc:9700, n:"OAuth Security BCP", gives:"The current rules for deploying OAuth securely", d:"Current best practice for securing OAuth deployments.", u:"https://www.rfc-editor.org/rfc/rfc9700"},
   "fapi2":{oidf:"Final", n:"FAPI 2.0 Security Profile", gives:"A high-assurance OAuth profile for sensitive APIs such as banking", d:"OpenID high-assurance OAuth profile: sender-constrained tokens, PAR, strict client authentication.", u:"https://openid.net/specs/fapi-security-profile-2_0.html"},
-  "poppy-json":{n:"poppy.json discovery", gives:"Discovery of how a personal agent signs in to and works with a business", d:"Poppy's /.well-known/poppy.json document, telling a personal agent how to sign in to and interact with a business.", u:"https://personalagentprotocol.org/"},
+  "poppy-json":{n:"poppy.json discovery", gives:"Discovery of how a personal agent signs in to and works with a business", d:"Poppy's /.well-known/poppy.json document, telling a personal agent how to sign in to and interact with a business. Since 1.0, sign-in details live in standard OAuth metadata instead.", u:"https://personalagentprotocol.org/docs/1.0/spec"},
   "refresh-token":{rfc:6749, n:"OAuth refresh token", gives:"Long-lived access without asking the user again", d:"Long-lived credential for getting new access tokens. Poppy uses it as the agent's account token.", u:"https://www.rfc-editor.org/rfc/rfc6749#section-1.5"},
   "pkce":{rfc:7636, n:"Auth code + PKCE", gives:"Interactive sign-in for clients that can't keep a secret, protected against code interception", d:"The authorization code flow with proof key, for interactive sign-in by public clients.", u:"https://www.rfc-editor.org/rfc/rfc7636"},
   "device-grant":{rfc:8628, n:"Device Authorization Grant", gives:"Sign-in for agents without a browser, approved on another device", d:"The user approves on a second device, useful when the agent has no browser.", u:"https://www.rfc-editor.org/rfc/rfc8628"},
   "openapi":{n:"OpenAPI", gives:"A machine-readable API description an agent can call without custom integration", d:"Machine-readable description of HTTP APIs, so agents can call them without custom integration.", u:"https://spec.openapis.org/oas/latest.html"},
   "par":{rfc:9126, n:"Pushed Authorization Requests", gives:"Authorization requests sent server-to-server first, so they're tamper-proof and can be large", d:"The client pushes its authorization request to the server before redirecting the user, so the request is integrity-protected and can be large.", u:"https://www.rfc-editor.org/rfc/rfc9126"},
   "rar":{rfc:9396, n:"Rich Authorization Requests", gives:"Fine-grained permissions (which resource, which actions, which limits) in place of flat scopes", d:"Fine-grained authorization_details objects in place of flat scopes: which resource, which actions, under which constraints.", u:"https://www.rfc-editor.org/rfc/rfc9396"},
-  "status-list":{track:"wg", n:"Token Status List", gives:"Bulk revocation status for many tokens or credentials in one signed list", d:"A signed, compressed bit array publishing the status (valid, revoked, suspended) of many tokens at once.", u:"https://datatracker.ietf.org/doc/draft-ietf-oauth-status-list/"},
+  "status-list":{track:"rfced", n:"Token Status List", gives:"Bulk revocation status for many tokens or credentials in one signed list", d:"A signed, compressed bit array publishing the status (valid, revoked, suspended) of many tokens at once.", u:"https://datatracker.ietf.org/doc/draft-ietf-oauth-status-list/"},
   "mission-oauth":{track:"indiv", n:"Mission-Bound Authorization for OAuth 2.0", gives:"A durable, approved task record that every token for that task is bound to and gated on", d:"The core binding. A client submits a Mission Intent via PAR; the authorization server derives RAR authority, binds it to the approver's consent, records a durable Mission and gates every token issuance on its state. Tokens carry a mission claim.", u:"https://datatracker.ietf.org/doc/draft-mcguinness-oauth-mission/"},
   "mission-shaping":{track:"indiv", n:"Mission Intent Shaping", gives:"A model for turning a free-form user request into a reviewable Mission proposal", d:"Informational. Describes the client-side Mission Shaper that turns an open-ended user request into a candidate Mission Intent and authority proposal.", u:"https://github.com/mcguinness/mission-bound-authorization/blob/main/draft-mcguinness-mission-shaping.md"},
   "mission-approval":{track:"indiv", n:"Mission Deferred Approval", gives:"Asynchronous human approval of an agent's proposed task", d:"Lets a human's review of a proposed Mission be asynchronous, by profiling deferred token responses.", u:"https://github.com/mcguinness/mission-bound-authorization/blob/main/draft-mcguinness-oauth-mission-approval.md"},

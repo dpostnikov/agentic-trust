@@ -9,7 +9,7 @@ An interactive map of trust relationships in agentic systems. It covers the user
 - **Trust diagram.** Shows who owns, operates, authorises, endorses and accesses what. A toggle shows *suggested* relationships (dashed). These are the "on behalf of user" chain and each trust anchor federating to the ecosystem anchor.
 - **Inspector.** Click any box, arrow, column heading or standard to see what it is, how it relates, and which standards apply.
 - **Standards by layer.** A matrix with entities as columns and layers as rows. Hatched cells are gaps with no standard mapped. Dashed chips are concepts rather than specs.
-- **Maturity badges.** IETF specs show the RFC number if published, otherwise **WG draft** (working-group Internet-Draft) or ***Indiv. draft*** (individual Internet-Draft). OpenID Foundation specs show **Final** or **ID1**, **ID2**… (Implementer's Draft 1, 2…).
+- **Maturity badges.** IETF specs show the RFC number if published, otherwise **RFC Ed queue** (approved, awaiting RFC number), **WG draft** (working-group Internet-Draft) or ***Indiv. draft*** (individual Internet-Draft). OpenID Foundation specs show **Final** or **ID1**, **ID2**… (Implementer's Draft 1, 2…).
 - **Hover cards.** Hover or tab to any block to see what it delivers to the stack. Each standard's card also shows where it sits, which profiles use it, and a clickable link to its spec.
 - **Profiles.** A switch above the matrix highlights the standards a given specification uses, with a short summary and what it leaves open. It filters the matrix only; the diagram and inspector are unaffected.
 
@@ -17,10 +17,10 @@ An interactive map of trust relationships in agentic systems. It covers the user
 
 | Profile | Link | Source |
 |---|---|---|
-| AIMS (Agent Identity Management System) | `#aims` | [draft-ietf-wimse-aims](https://datatracker.ietf.org/doc/draft-ietf-wimse-aims/) |
+| AIMS (AI Identity Management System) | `#aims` | [draft-ietf-wimse-aims](https://datatracker.ietf.org/doc/draft-ietf-wimse-aims/) |
 | Mission-Bound Authorization | `#mission` | Karl McGuinness's individual drafts: [handbook](https://notes.karlmcguinness.com/mission-handbook/), [drafts](https://github.com/mcguinness/mission-bound-authorization). The 16 key drafts of 52 are shown. |
 | AAuth (Agent Auth Protocol) | `#aauth` | Dick Hardt's individual draft: [draft-hardt-oauth-aauth-protocol](https://datatracker.ietf.org/doc/draft-hardt-oauth-aauth-protocol/). A new protocol rather than an OAuth extension. |
-| Poppy (Personal Agent Protocol) | `#poppy` | Sierra and Meta draft: [personalagentprotocol.org](https://personalagentprotocol.org/) |
+| Poppy (Personal Agent Protocol 1.0) | `#poppy` | Sierra and Meta, 1.0 released 14 Nov 2026: [spec](https://personalagentprotocol.org/docs/1.0/spec) |
 
 Add the link to the site URL to open a profile directly, e.g. https://dpostnikov.github.io/agentic-trust/#mission.
 
@@ -52,7 +52,7 @@ All content is in [`data.js`](data.js). You should rarely need to touch `index.h
 | `d` | yes | Longer description, shown in the inspector |
 | `u` | yes, unless `concept` | `https` link to the spec itself, not a working-group home page |
 | `rfc` | if published | RFC number, shown as a badge |
-| `track` | for Internet-Drafts | `"wg"` or `"indiv"`. Remove it when the draft becomes an RFC |
+| `track` | for Internet-Drafts | `"wg"`, `"rfced"` (in the RFC Editor queue) or `"indiv"`. Remove it when the draft becomes an RFC |
 | `oidf` | for OpenID Foundation specs | `"Final"`, or `"ID1"`, `"ID2"`… for the latest approved Implementer's Draft |
 | `concept` | optional | `true` for ideas with no spec yet (shown dashed) |
 
@@ -75,7 +75,7 @@ The validator fails on:
 - unknown or duplicate ids, and broken node references
 - missing matrix cells (use `[]` for a gap)
 - a standard without `n`, `d`, `gives`, or an `https` URL
-- a `track` value other than `wg` or `indiv`, or a standard with both `rfc` and `track`
+- a `track` value other than `wg`, `rfced` or `indiv`, or a standard with both `rfc` and `track`
 - an `oidf` value other than `Final` or `ID<n>`, or one combined with `rfc` or `track`
 - a profile that lists a standard not placed in the matrix
 
@@ -91,6 +91,7 @@ It warns about standards that are defined but not used anywhere.
 
 ## Changes
 
+- **November 2026 status refresh:** Poppy updated to 1.0; AIMS renamed "AI Identity Management System" (-01); Identity Chaining and Token Status List marked as in the RFC Editor queue; RFC 10070 noted on private_key_jwt; AAuth revision count updated.
 - **Hover cards:** each standard has a `gives` line and a clickable spec link; spec links point to the spec itself.
 - **Maturity badges:** RFC numbers, WG and individual draft markers, and OpenID Final / Implementer's Draft (ID1, ID2…) markers.
 - **FAPI-CIBA:** the CIBA entry now refers to the FAPI CIBA profile.
