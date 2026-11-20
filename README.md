@@ -20,6 +20,7 @@ An interactive map of trust relationships in agentic systems. It covers the user
 | AIMS (AI Identity Management System) | `#aims` | [draft-ietf-wimse-aims](https://datatracker.ietf.org/doc/draft-ietf-wimse-aims/) |
 | Mission-Bound Authorization | `#mission` | Karl McGuinness's individual drafts: [handbook](https://notes.karlmcguinness.com/mission-handbook/), [drafts](https://github.com/mcguinness/mission-bound-authorization). The 16 key drafts of 52 are shown. |
 | AAuth (Agent Auth Protocol) | `#aauth` | Dick Hardt's individual draft: [draft-hardt-oauth-aauth-protocol](https://datatracker.ietf.org/doc/draft-hardt-oauth-aauth-protocol/). A new protocol rather than an OAuth extension. |
+| MCP authorization (2026-07-28) | `#mcp` | [MCP spec](https://modelcontextprotocol.io/specification/2026-07-28/basic/authorization), Agentic AI Foundation |
 | Poppy (Personal Agent Protocol 1.0) | `#poppy` | Sierra and Meta, 1.0 released 14 Nov 2026: [spec](https://personalagentprotocol.org/docs/1.0/spec) |
 
 Add the link to the site URL to open a profile directly, e.g. https://dpostnikov.github.io/agentic-trust/#mission.
@@ -91,11 +92,12 @@ It warns about standards that are defined but not used anywhere.
 
 ## Changes
 
+- **November 2026 additions:** MCP authorization profile; Delegate SD-JWT (OAuth WG, adopted 30 Oct), SD-JWT (RFC 9901), Workload Authorization Grant, RFC 9207 issuer identification, RFC 6750 bearer usage, OAuth 2.1, OpenID Connect Discovery and Registration.
 - **November 2026 status refresh:** Poppy updated to 1.0; AIMS renamed "AI Identity Management System" (-01); Identity Chaining and Token Status List marked as in the RFC Editor queue; RFC 10070 noted on private_key_jwt; AAuth revision count updated.
 - **Hover cards:** each standard has a `gives` line and a clickable spec link; spec links point to the spec itself.
 - **Maturity badges:** RFC numbers, WG and individual draft markers, and OpenID Final / Implementer's Draft (ID1, ID2…) markers.
 - **FAPI-CIBA:** the CIBA entry now refers to the FAPI CIBA profile.
-- **Profiles:** AIMS, Poppy, Mission-Bound Authorization and AAuth, filtering the standards matrix only.
+- **Profiles:** AIMS, Poppy, Mission-Bound Authorization, AAuth and MCP, filtering the standards matrix only.
 - **Content fixes:** OAuth removed from user authentication, since it's authorisation, not authentication; Poppy linked to its own draft.
 - **Deploy:** cache-busting so the page and its data always match.
 - **Rename:** the project is now the Agentic Trust Standards Map.
