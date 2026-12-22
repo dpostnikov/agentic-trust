@@ -184,7 +184,7 @@ footer{color:var(--muted);font-size:12.5px;max-width:80ch}
   <section style="display:grid;gap:12px">
     <div class="matrix-head">
       <h2>Standards by layer</h2>
-      <p>Hatched cells have no standard mapped. Dashed chips are concepts. Badges show maturity: IETF RFC, RFC Editor queue, working-group draft or individual draft; OpenID Final or Implementer's Draft (ID1, ID2…).</p>
+      <p>Hatched cells have no standard mapped. Dashed chips are concepts. Badges show maturity: IETF RFC, RFC Editor queue, working-group draft or individual draft; OpenID Final, Implementer's Draft (ID1, ID2…) or working-group draft.</p>
     </div>
     <div class="profiles" role="radiogroup" aria-label="Filter standards by profile" id="profiles"></div>
     <div class="panel pnote" id="pnote" hidden></div>
@@ -259,8 +259,8 @@ const applySugg = () => svg.classList.toggle("show-suggested", sugg.checked);
 sugg.addEventListener("change", applySugg); applySugg();
 
 // matrix
-const badge = s => s.rfc ? "RFC "+s.rfc : s.oidf ? s.oidf : s.track==="wg" ? "WG draft" : s.track==="rfced" ? "RFC Ed queue" : s.track==="indiv" ? "Indiv. draft" : "";
-const badgeLong = s => s.oidf ? (s.oidf === "Final" ? "OpenID Final" : "OpenID Implementer's Draft " + s.oidf.slice(2)) : badge(s);
+const badge = s => s.rfc ? "RFC "+s.rfc : s.oidf === "WG" ? "OIDF draft" : s.oidf ? s.oidf : s.track==="wg" ? "WG draft" : s.track==="rfced" ? "RFC Ed queue" : s.track==="indiv" ? "Indiv. draft" : "";
+const badgeLong = s => s.oidf ? (s.oidf === "Final" ? "OpenID Final" : s.oidf === "WG" ? "OpenID working-group draft" : "OpenID Implementer's Draft " + s.oidf.slice(2)) : badge(s);
 const chip = id => { const s = STD[id];
   return `<button class="chip${s.concept?" concept":""}" data-std="${id}" title="${s.n}${badge(s)?" ("+badgeLong(s)+")":""}">${s.n}${badge(s)?`<span class="rfc${s.track==="indiv"?" indiv":""}">${badge(s)}</span>`:""}</button>`; };
 const table = document.getElementById("matrix");
